@@ -21,8 +21,11 @@
       --text: #F8FAFC;
       --text-muted: #94A3B8;
       --step-bg: rgba(15, 23, 42, 0.72);
+      --error-bg: rgba(239, 68, 68, 0.15);
+      --error-border: rgba(239, 68, 68, 0.4);
+      --error-text: #FCA5A5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -43,8 +46,53 @@
       border-radius: 24px;
       padding: 24px 20px;
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
+
+    /* Auth Gate */
+    #authGate { width: 100%; margin-top: 32px; }
+    .auth-card { text-align: center; padding: 30px 22px 26px; }
+    .auth-icon { width: 76px; height: 76px; border-radius: 20px; margin-bottom: 14px; border: 2px solid rgba(52, 211, 153, 0.35); box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35); }
+    .code-input {
+      width: 100%;
+      padding: 15px 12px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid rgba(52, 211, 153, 0.4);
+      border-radius: 14px;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 10px;
+      text-align: center;
+      margin: 16px 0 8px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .code-input:focus { border-color: #34D399; box-shadow: 0 0 16px rgba(52, 211, 153, 0.35); }
+    .code-input::placeholder { font-size: 14px; letter-spacing: normal; color: #64748B; font-weight: 500; }
+    .auth-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+      animation: shake 0.35s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* Main Content */
+    #mainContent { width: 100%; display: none; flex-direction: column; gap: 18px; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
     .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .app-icon { width: 84px; height: 84px; border-radius: 22px; border: 2px solid rgba(52, 211, 153, 0.35); box-shadow: 0 10px 26px rgba(5, 150, 105, 0.35); }
     .version-badge {
@@ -52,15 +100,18 @@
       background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.38);
       color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
-    h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; }
+    h1 { font-size: 23px; font-weight: 900; letter-spacing: -0.4px; }
     .subtitle { font-size: 13.5px; color: var(--text-muted); }
+    .spec-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .spec-item { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 4px 10px; font-size: 11.5px; color: #CBD5E1; font-weight: 600; }
+
     .download-btn {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       width: 100%; margin-top: 10px; padding: 16px 18px;
       background: linear-gradient(135deg, #10B981, #059669);
       color: #fff; text-decoration: none; border-radius: 16px;
-      font-size: 16px; font-weight: 800;
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.4);
+      font-size: 16px; font-weight: 800; border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.4); cursor: pointer;
     }
     .download-btn:hover { background: linear-gradient(135deg, #059669, #047857); }
     .sub-links { display: flex; gap: 10px; margin-top: 10px; width: 100%; }
@@ -93,75 +144,165 @@
       background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
       color: #FDE68A; font-size: 12px;
     }
-    footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 4px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
     footer a { color: var(--accent); text-decoration: none; }
+    .reauth-link { color: #34D399; text-decoration: underline; cursor: pointer; font-size: 11.5px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="card hero">
-      <img src="app-icon.png" alt="BugsVoca Icon" class="app-icon" />
-      <span class="version-badge">Android v1.0.0 · 최신 배포판</span>
-      <h1>Word Quest 10000 (벅스보카)</h1>
-      <p class="subtitle">10,000단어 학습과 100종 곤충 도감 · 24K 황금 카드 · 미니게임 3종을 한 번에 즐기세요.</p>
+    <!-- 1. Access Code Gate -->
+    <div id="authGate">
+      <div class="card auth-card">
+        <img src="app-icon.png" alt="BugsVoca Icon" class="auth-icon" />
+        <div><span class="version-badge">테스터 · 관계자 인증</span></div>
+        <h1 style="margin-top: 10px;">접속 코드 입력</h1>
+        <p class="subtitle" style="margin-top: 6px;">벅스보카(Word Quest 10000) 앱을 다운로드하려면<br />안내받으신 접속 코드 6자리를 입력해 주세요.</p>
 
-      <a class="download-btn" href="https://github.com/jeongsomi71-hash/vocaFile/releases/latest/download/bugsvoca-app.apk">
-        <span>⬇</span>
-        <span>Android APK 다운로드 (v1.0.0)</span>
-      </a>
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <input type="password" id="codeInput" class="code-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="접속 코드 6자리" autocomplete="off" autofocus />
+          <div id="authError" class="auth-error">접속 코드가 올바르지 않습니다. 다시 입력해 주세요.</div>
+          <button type="submit" class="download-btn" style="margin-top: 14px;">인증 및 입장</button>
+        </form>
 
-      <div class="sub-links">
-        <a class="sub-btn" href="tester.html">🧪 Google Play 테스트 안내</a>
-        <a class="sub-btn" href="privacy.html">🔒 개인정보처리방침</a>
+        <p style="margin-top: 16px;">
+          <a href="tester.html" style="color: #34D399; font-size: 12.5px; font-weight: 700; text-decoration: underline;">
+            🧪 Google Play 비공개 테스트 안내 보기 →
+          </a>
+        </p>
+        <p style="margin-top: 8px;">
+          <a href="privacy.html" style="color: #94A3B8; font-size: 12px; text-decoration: underline;">
+            🔒 개인정보처리방침
+          </a>
+        </p>
       </div>
     </div>
 
-    <div class="card">
-      <div class="section-title">✨ v1.0.0 핵심 기능</div>
-      <div class="grid">
-        <div class="feat">
-          <strong>📚 10,000단어 마스터</strong>
-          <span>초·중등 단계별 4단계 집중 학습 및 객관식 테스트</span>
-        </div>
-        <div class="feat">
-          <strong>🪲 100종 곤충 & 24K 카드</strong>
-          <span>알→애벌레→번데기→성충 진화 및 30/30 황금 카드 승급</span>
-        </div>
-        <div class="feat">
-          <strong>🎮 미니게임 3종 완비</strong>
-          <span>숲속 산책 · 알파벳 애벌레(2배속 부스터) · 물방울 바운싱</span>
-        </div>
-        <div class="feat">
-          <strong>📝 나만의 단어장</strong>
-          <span>오픈소스 Kengdic 11만 어휘 검색·등록 및 미니게임 연동</span>
-        </div>
-      </div>
-    </div>
+    <!-- 2. Main Download Content -->
+    <div id="mainContent">
+      <div class="card hero">
+        <img src="app-icon.png" alt="BugsVoca Icon" class="app-icon" />
+        <span class="version-badge">Android v1.0.0 · 최신 배포판</span>
+        <h1>Word Quest 10000 (벅스보카)</h1>
+        <p class="subtitle">10,000단어 학습과 100종 곤충 도감 · 24K 황금 카드 · 미니게임 3종을 한 번에 즐기세요.</p>
 
-    <div class="card">
-      <div class="section-title">📲 Android 설치 방법</div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">1</div>
-          <div>위의 <strong>Android APK 다운로드</strong> 버튼을 눌러 <code>bugsvoca-app.apk</code>를 내려받습니다.</div>
+        <div class="spec-row">
+          <span class="spec-item">📁 bugsvoca-app.apk</span>
+          <span class="spec-item">⚡ 82.5 MB</span>
+          <span class="spec-item">🤖 Android 7.0 이상</span>
         </div>
-        <div class="step">
-          <div class="num">2</div>
-          <div>다운로드 완료 알림 또는 <code>내 파일 &gt; 다운로드</code>에서 APK 파일을 실행합니다.</div>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <div>"출처를 알 수 없는 앱" 안내가 나오면 <strong>설정 → 이 출처 허용</strong>을 켠 뒤 설치를 완료합니다.</div>
-        </div>
-      </div>
-      <div class="note">
-        ⚠️ Play 스토어 정식 등록 전 테스트 배포본이므로 <strong>Play 프로텍트 확인</strong> 창이 뜰 수 있습니다. <em>세부정보 → 무시하고 설치</em>를 선택해 설치해 주세요.
-      </div>
-    </div>
 
-    <footer>
-      <p>Word Quest 10000 · <a href="privacy.html">개인정보처리방침</a> · 문의: jeongsomi71@gmail.com</p>
-    </footer>
+        <a class="download-btn" id="downloadBtn" href="https://github.com/jeongsomi71-hash/vocaFile/raw/apk/bugsvoca-app.apk" download="bugsvoca-app.apk">
+          <span>⬇</span>
+          <span>Android APK 다운로드 (v1.0.0)</span>
+        </a>
+
+        <div class="sub-links">
+          <a class="sub-btn" href="tester.html">🧪 Google Play 테스트 안내</a>
+          <a class="sub-btn" href="privacy.html">🔒 개인정보처리방침</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">✨ v1.0.0 핵심 기능</div>
+        <div class="grid">
+          <div class="feat">
+            <strong>📚 10,000단어 마스터</strong>
+            <span>초·중등 단계별 4단계 집중 학습 및 객관식 테스트</span>
+          </div>
+          <div class="feat">
+            <strong>🪲 100종 곤충 & 24K 카드</strong>
+            <span>알→애벌레→번데기→성충 진화 및 30/30 황금 카드 승급</span>
+          </div>
+          <div class="feat">
+            <strong>🎮 미니게임 3종 완비</strong>
+            <span>숲속 산책 · 알파벳 애벌레(2배속 부스터) · 물방울 바운싱</span>
+          </div>
+          <div class="feat">
+            <strong>📝 나만의 단어장</strong>
+            <span>오픈소스 Kengdic 11만 어휘 검색·등록 및 미니게임 연동</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📲 Android 설치 방법</div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>위의 <strong>Android APK 다운로드</strong> 버튼을 눌러 <code>bugsvoca-app.apk</code>를 내려받습니다.</div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>다운로드 완료 알림 또는 <code>내 파일 &gt; 다운로드</code>에서 APK 파일을 실행합니다.</div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>"출처를 알 수 없는 앱" 안내가 나오면 <strong>설정 → 이 출처 허용</strong>을 켠 뒤 설치를 완료합니다.</div>
+          </div>
+        </div>
+        <div class="note">
+          ⚠️ Play 스토어 정식 등록 전 테스트 배포본이므로 <strong>Play 프로텍트 확인</strong> 창이 뜰 수 있습니다. <em>세부정보 → 무시하고 설치</em>를 선택해 설치해 주세요.
+        </div>
+      </div>
+
+      <footer>
+        <span>Word Quest 10000 · 문의: jeongsomi71@gmail.com</span>
+        <div>
+          <a href="tester.html">테스터 안내</a> · <a href="privacy.html">개인정보처리방침</a>
+        </div>
+        <span class="reauth-link" onclick="logoutGate()">🔒 접속 코드 다시 입력하기</span>
+      </footer>
+    </div>
   </div>
+
+  <script>
+    const VALID_CODE = "143300";
+    const STORAGE_KEY = "bugsvoca_access_auth";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (sessionStorage.getItem(STORAGE_KEY) === "true") {
+        showMainContent();
+      } else {
+        showAuthGate();
+      }
+    });
+
+    function showAuthGate() {
+      document.getElementById("authGate").style.display = "block";
+      document.getElementById("mainContent").style.display = "none";
+      const input = document.getElementById("codeInput");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function showMainContent() {
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("mainContent").style.display = "flex";
+    }
+
+    function handleAuthSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("codeInput");
+      const errorDiv = document.getElementById("authError");
+      const val = (input.value || "").trim();
+
+      if (val === VALID_CODE) {
+        errorDiv.style.display = "none";
+        sessionStorage.setItem(STORAGE_KEY, "true");
+        showMainContent();
+      } else {
+        errorDiv.style.display = "block";
+        input.focus();
+      }
+    }
+
+    function logoutGate() {
+      sessionStorage.removeItem(STORAGE_KEY);
+      showAuthGate();
+    }
+  </script>
 </body>
 </html>
