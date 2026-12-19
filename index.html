@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Word Quest 10000 (벅스보카) - 앱 다운로드</title>
+  <meta name="description" content="10,000개 영단어와 곤충 도감·미니게임 3종으로 배우는 재미있는 영어 단어장 앱" />
+  <meta property="og:title" content="Word Quest 10000 (벅스보카) 앱 다운로드" />
+  <meta property="og:description" content="초·중등 10,000단어 학습, 100종 곤충 도감 & 24K 황금 카드, 미니게임 3종!" />
+  <meta property="og:image" content="app-icon.png" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #071311;
+      --card-bg: rgba(13, 33, 28, 0.88);
+      --card-border: rgba(52, 211, 153, 0.25);
+      --primary: #059669;
+      --primary-hover: #047857;
+      --accent: #34D399;
+      --gold: #FBBF24;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --step-bg: rgba(15, 23, 42, 0.72);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 52px;
+      line-height: 1.55;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 80% 90%, rgba(251, 191, 36, 0.10) 0%, transparent 45%);
+    }
+    .container { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+    .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .app-icon { width: 84px; height: 84px; border-radius: 22px; border: 2px solid rgba(52, 211, 153, 0.35); box-shadow: 0 10px 26px rgba(5, 150, 105, 0.35); }
+    .version-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.38);
+      color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; }
+    .subtitle { font-size: 13.5px; color: var(--text-muted); }
+    .download-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; margin-top: 10px; padding: 16px 18px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff; text-decoration: none; border-radius: 16px;
+      font-size: 16px; font-weight: 800;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.4);
+    }
+    .download-btn:hover { background: linear-gradient(135deg, #059669, #047857); }
+    .sub-links { display: flex; gap: 10px; margin-top: 10px; width: 100%; }
+    .sub-btn {
+      flex: 1; text-align: center; padding: 11px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0; text-decoration: none; font-size: 12.5px; font-weight: 700;
+    }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feat {
+      background: var(--step-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 12px; font-size: 12.5px;
+    }
+    .feat strong { display: block; color: #fff; margin-bottom: 3px; font-size: 13px; }
+    .feat span { color: var(--text-muted); font-size: 11.5px; }
+    .steps { display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: var(--step-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 12px; font-size: 12.5px;
+    }
+    .num {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary); color: #fff; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .note {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FDE68A; font-size: 12px;
+    }
+    footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card hero">
+      <img src="app-icon.png" alt="BugsVoca Icon" class="app-icon" />
+      <span class="version-badge">Android v1.0.0 · 최신 배포판</span>
+      <h1>Word Quest 10000 (벅스보카)</h1>
+      <p class="subtitle">10,000단어 학습과 100종 곤충 도감 · 24K 황금 카드 · 미니게임 3종을 한 번에 즐기세요.</p>
+
+      <a class="download-btn" href="https://github.com/jeongsomi71-hash/vocaFile/releases/latest/download/bugsvoca-app.apk">
+        <span>⬇</span>
+        <span>Android APK 다운로드 (v1.0.0)</span>
+      </a>
+
+      <div class="sub-links">
+        <a class="sub-btn" href="tester.html">🧪 Google Play 테스트 안내</a>
+        <a class="sub-btn" href="privacy.html">🔒 개인정보처리방침</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">✨ v1.0.0 핵심 기능</div>
+      <div class="grid">
+        <div class="feat">
+          <strong>📚 10,000단어 마스터</strong>
+          <span>초·중등 단계별 4단계 집중 학습 및 객관식 테스트</span>
+        </div>
+        <div class="feat">
+          <strong>🪲 100종 곤충 & 24K 카드</strong>
+          <span>알→애벌레→번데기→성충 진화 및 30/30 황금 카드 승급</span>
+        </div>
+        <div class="feat">
+          <strong>🎮 미니게임 3종 완비</strong>
+          <span>숲속 산책 · 알파벳 애벌레(2배속 부스터) · 물방울 바운싱</span>
+        </div>
+        <div class="feat">
+          <strong>📝 나만의 단어장</strong>
+          <span>오픈소스 Kengdic 11만 어휘 검색·등록 및 미니게임 연동</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">📲 Android 설치 방법</div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>위의 <strong>Android APK 다운로드</strong> 버튼을 눌러 <code>bugsvoca-app.apk</code>를 내려받습니다.</div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>다운로드 완료 알림 또는 <code>내 파일 &gt; 다운로드</code>에서 APK 파일을 실행합니다.</div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>"출처를 알 수 없는 앱" 안내가 나오면 <strong>설정 → 이 출처 허용</strong>을 켠 뒤 설치를 완료합니다.</div>
+        </div>
+      </div>
+      <div class="note">
+        ⚠️ Play 스토어 정식 등록 전 테스트 배포본이므로 <strong>Play 프로텍트 확인</strong> 창이 뜰 수 있습니다. <em>세부정보 → 무시하고 설치</em>를 선택해 설치해 주세요.
+      </div>
+    </div>
+
+    <footer>
+      <p>Word Quest 10000 · <a href="privacy.html">개인정보처리방침</a> · 문의: jeongsomi71@gmail.com</p>
+    </footer>
+  </div>
+</body>
+</html>

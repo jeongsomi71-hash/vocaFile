@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Google Play 비공개 테스트 안내 - Word Quest 10000 (벅스보카)</title>
+  <meta name="description" content="Word Quest 10000 (벅스보카) Google Play 비공개 테스트 참여 안내 페이지입니다." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #071311;
+      --card-bg: rgba(13, 33, 28, 0.9);
+      --card-border: rgba(52, 211, 153, 0.25);
+      --accent: #34D399;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    body {
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 28px 16px 48px;
+      background-image: radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.18) 0%, transparent 50%);
+    }
+    .container { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 26px 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+    .head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .app-icon { width: 68px; height: 68px; border-radius: 18px; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .badge { background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.38); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    h1 { font-size: 21px; font-weight: 900; }
+    p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+    .step-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .step { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 13px; font-size: 13px; }
+    .step strong { color: var(--accent); display: block; margin-bottom: 4px; }
+    .btn {
+      display: block; text-align: center; margin-top: 16px; padding: 14px;
+      background: #059669; color: #fff; text-decoration: none; border-radius: 14px; font-weight: 800; font-size: 14.5px;
+    }
+    .back { display: block; text-align: center; margin-top: 12px; color: var(--text-muted); font-size: 13px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="head">
+        <img src="app-icon.png" alt="Word Quest 10000" class="app-icon" />
+        <span class="badge">Google Play Closed Testing</span>
+        <h1>벅스보카 비공개 테스트 안내</h1>
+        <p>정식 출시 전 Google Play 비공개 테스트에 참여하실 테스터 분들을 위한 안내 페이지입니다.</p>
+      </div>
+
+      <div class="step-list">
+        <div class="step">
+          <strong>1단계 · Play 스토어 Gmail 전달</strong>
+          Google Play 스토어에 로그인된 본인 Gmail 주소를 운영자(<code>jeongsomi71@gmail.com</code>)에게 전달해 주세요.
+        </div>
+        <div class="step">
+          <strong>2단계 · 테스터 참여 수락 (Opt-in)</strong>
+          등록 완료 후 전달받으신 Play Console 테스트 참여 링크를 눌러 <em>'테스터 되기'</em>를 수락해 주세요.
+        </div>
+        <div class="step">
+          <strong>3단계 · 스토어 설치 & 14일 유지</strong>
+          웹 APK를 사용 중이셨다면 삭제한 뒤 Play 스토어 링크를 통해 설치하고 14일간 유지해 주시면 정식 출시 심사에 반영됩니다.
+        </div>
+      </div>
+
+      <a class="btn" href="mailto:jeongsomi71@gmail.com?subject=[벅스보카] Google Play 비공개 테스트 참여 신청">📧 테스터 Gmail 신청 메일 보내기</a>
+      <a class="back" href="index.html">← APK 다운로드 메인으로 돌아가기</a>
+    </div>
+  </div>
+</body>
+</html>
