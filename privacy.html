@@ -30,7 +30,12 @@
   </ul>
 
   <h2>3. 앱 권한 사용 안내</h2>
-  <p>본 앱은 마이크 녹음(<code>RECORD_AUDIO</code>), 저장소 접근, 위치 정보 등 불필요한 민감 권한을 요구하지 않으며, 오프라인 학습 및 클라우드 동기화를 위한 네트워크(<code>INTERNET</code>)와 학습 피드백 진동(<code>VIBRATE</code>) 권한만 사용합니다.</p>
+  <p>본 앱은 마이크 녹음(<code>RECORD_AUDIO</code>), 저장소 접근, 위치 정보 등 불필요한 민감 권한을 요구하지 않으며, 다음 권한만 최소한으로 사용합니다.</p>
+  <ul>
+    <li><strong>네트워크(<code>INTERNET</code>):</strong> 오프라인 학습 및 클라우드 동기화, 원어민 학습 음원 스트리밍</li>
+    <li><strong>진동(<code>VIBRATE</code>):</strong> 학습·미니게임 피드백 진동</li>
+    <li><strong>카메라(<code>CAMERA</code>, 선택):</strong> 나만의 단어장 사진 OCR 단어 추출 기능 이용 시에만 요청하며, 촬영·선택한 이미지는 <strong>단말기 내부(Google ML Kit 온디바이스)에서만 처리</strong>되고 외부 서버로 전송·저장되지 않습니다. 앨범 선택은 Android 시스템 Photo Picker를 사용하여 별도 저장소 권한을 요구하지 않습니다.</li>
+  </ul>
 
   <h2>4. 개인정보의 보유 및 파기 (계정 삭제)</h2>
   <p>이용자는 앱 내 <strong>환경설정 &gt; 아이 프로필 관리</strong>에서 개별 자녀 프로필을 언제든 삭제할 수 있으며, <strong>환경설정 &gt; 계정 삭제(회원 탈퇴)</strong> 메뉴를 통해 본인 계정과 모든 자녀 프로필의 클라우드(Firebase Firestore) 및 로컬 데이터를 즉시 영구 삭제할 수 있습니다. 게스트 이용자는 앱 삭제 시 단말기 내 로컬 데이터가 함께 삭제됩니다.</p>
